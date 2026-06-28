@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTO Texas Hold'em</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="GTO.ui.init()">
+  <div id="app">
+    <div id="table-area">
+      <div id="table">
+        <div id="table-logo">GTO HOLD'EM</div>
+        <div class="center-area">
+          <div class="pot-display" id="pot-display">
+            <span class="pot-label">Pot</span>
+            <span id="pot-amount">$0</span>
+          </div>
+          <div class="community-cards" id="community"></div>
+          <div class="round-label" id="round-label"></div>
+        </div>
+        <!-- Seats, bet chips and dealer buttons are injected by ui.buildSeats() -->
+      </div>
+
+      <div class="action-bar hidden" id="action-bar">
+        <button class="btn btn-fold" id="btn-fold">Fold</button>
+        <button class="btn btn-check" id="btn-check">Check</button>
+        <button class="btn btn-call" id="btn-call">Call</button>
+        <button class="btn btn-raise" id="btn-raise">Raise</button>
+        <div class="raise-controls" id="raise-controls">
+          <div class="quick-bets">
+            <button class="quick-btn" id="btn-min">Min</button>
+            <button class="quick-btn" id="btn-pot">Pot</button>
+            <button class="quick-btn" id="btn-allin">All</button>
+          </div>
+          <input type="range" id="raise-slider" min="0" max="1000" value="0">
+          <span class="raise-amount" id="raise-amount">$0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="side-panel">
+      <div class="panel-header">
+        <div class="panel-title">Hand Analysis</div>
+        <div class="panel-subtitle">Real-time equity &amp; pot odds</div>
+      </div>
+
+      <div class="equity-section">
+        <div class="equity-label">
+          <span>Hand Equity</span>
+          <span class="val" id="equity-val">-</span>
+        </div>
+        <div class="equity-bar-bg">
+          <div class="equity-bar-fill" id="equity-bar-fill"></div>
+        </div>
+        <div class="hand-strength" id="hand-strength">-</div>
+        <div class="pot-odds-display">
+          <span>Pot Odds <span class="val" id="pot-odds-val">-</span></span>
+          <span>To Call <span class="val" id="pot-odds-need">$0</span></span>
+        </div>
+      </div>
+
+      <div class="advice-box">
+        <div class="label">GTO Advice</div>
+        <div id="advice-text">Deal a hand to begin.</div>
+      </div>
+
+      <div class="log-section">
+        <div class="log-title">Action Log</div>
+        <div class="log-entries" id="log-entries"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start overlay -->
+  <div class="overlay" id="start-overlay">
+    <div class="overlay-card">
+      <h1>GTO Texas Hold'em</h1>
+      <p>Eight-handed cash table. You hold seat 0 against seven AI opponents, each with their own playing style. The side panel shows your live equity, pot odds, and optimal-play advice.</p>
+      <div class="mode-select">
+        <button class="mode-btn active" data-mode="normal">
+          <span class="mode-title">Normal Start</span>
+          <span class="mode-desc">Random hole cards each hand</span>
+        </button>
+        <button class="mode-btn" data-mode="pick">
+          <span class="mode-title">Hand-Select Start</span>
+          <span class="mode-desc">Pick your two cards before each deal</span>
+        </button>
+      </div>
+      <button class="btn btn-deal" id="btn-start">Begin</button>
+    </div>
+  </div>
+
+  <!-- Hand-select picker overlay -->
+  <div class="overlay hidden" id="hand-picker-overlay">
+    <div class="overlay-card picker-card">
+      <h1>Choose Your Cards</h1>
+      <p>Select two hole cards. Opponents keep random hands.</p>
+      <div class="picker-selected" id="picker-selected"></div>
+      <div class="card-grid" id="card-grid"></div>
+      <div class="picker-buttons">
+        <button class="btn btn-secondary" id="btn-picker-clear">Clear</button>
+        <button class="btn btn-secondary" id="btn-picker-cancel">Cancel</button>
+        <button class="btn btn-deal" id="btn-picker-confirm" disabled>Deal Hand</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result overlay -->
+  <div class="overlay hidden" id="result-overlay">
+    <div class="overlay-card">
+      <h1 id="result-title">Hand Results</h1>
+      <p id="result-subtitle"></p>
+      <div class="results" id="result-list"></div>
+      <button class="btn btn-deal" id="btn-next">Next Hand</button>
+      <button class="btn" id="btn-newgame">New Game</button>
+    </div>
+  </div>
+
+  <!-- Module load order matters: leaf modules first, ui last -->
+  <script src="js/cards.js"></script>
+  <script src="js/evaluator.js"></script>
+  <script src="js/equity.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
